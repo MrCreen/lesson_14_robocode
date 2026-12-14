@@ -10,13 +10,24 @@ def get_world() -> str:
       "Закинута космічна станція",
       "Неонове підземелля",
       "Крижана вежа",
+      "Підводна лабораторія",
+      "Забутий храм у джунглях",
+      "Літаючий острів",
+      "Звалище роботів",
   ]
 
-  # TODO: Додай свої локації та зроби вибір (через random.choice або input)
-  chosen_place = random.choice(locations)
+  print("\nОберіть локацію (або натисніть enter для рандому): ")
+  for i, location in enumerate(locations, 1):
+      print(f"{i}. {location }")
+
+  choice = input("Ваш вибір: ").strip()
+
+  if choice.isdigit() and 1 <= int(choice) <= len(locations):
+    chosen_place = locations[int(choice) - 1]
+  else:
+      chosen_place = random.choice(locations)
 
   return chosen_place
-
 
 # Перевірка роботи файлу окремо: запускай `python world.py`
 if __name__ == "__main__":
